@@ -1,0 +1,153 @@
+        Release notes on the MS DOS/386 port of Objective Caml
+        ----------------------------------------------------------
+
+REQUIREMENTS:
+
+This port runs under plain DOS and most DOS-Boxes on Intel-based machines.
+It should run in DOS-Boxes of Windows, Windows NT, Windows 95 and OS/2.
+The DOS-Emulation of Linux may not work because of DPMI-Problems under Linux.
+
+The base bytecode system (ocamlc, ocaml, ocamllex, ocamlyacc, ...)
+runs without any additional tools.
+
+Linking Caml bytecode with C code (ocamlc -custom) requires the
+Watcom C/C++ 10.0a or higher compiler.
+
+The native-code compiler (ocamlopt) requires the Microsoft Assembler
+(at least Version 6.0, better 6.1). Sorry guys - the Watcom
+Assembler is hopelessly broken. It chokes on the generated assembler
+source!
+
+Another broken utility seems to be the Watcom Linker: if I link the generated
+object files, the resulting executable crashes. Therefor I changed the Linker,
+too. I now use the Causeway Linker WL32. And because of that all generated
+executables are build with the Causeway Extender. That's good for me but bad
+for you, since you need another tool. Sorry for that. I am working at it.
+
+
+INSTALLATION:
+
+The binary distribution consists in a .zip archive file.
+
+Unzipping the distribution creates (among others) the following
+directories and files:
+
+        ocaml\bin\             The command-line compilers and tools
+        ocaml\lib\             The standard library files
+
+Installing the command-line tools:
+
+  You must add the ocaml\bin subdirectory to the PATH variable, e.g.
+
+          set PATH=%PATH%;D:\lang\ocaml\bin
+
+  Running directly the tools (e.g. typing D:\lang\ocaml\bin\ocamlc)
+  will not work if the ocaml\bin directory is not in PATH, because ocamlc
+  and the other tools will be unable to find the Caml runtime system
+  ocamlrun.exe.
+
+  The command-line tools assume that the standard library resides in
+  C:\ocaml\lib. If you have unpacked it elsehwere, define the CAMLLIB
+  environment variable to point to the standard library directory, e.g.
+
+          set CAMLLIB=D:\lang\ocaml\lib
+
+  If you want to use OCAMLC with -custom or the optimizing compiler (or
+  want to use any external applications that require extended memory),
+  you have to make the following setting like:
+
+  SET DOS16M=:4M
+
+  You can set the memory to anything other than 4Megabyte, but you should
+  leave enough memory free to run the sub-process.
+
+  And you should set the stacksize in your WLSYSTEM.LNK. Use a line like:
+
+  OPTION STACK=250000
+
+  to set it to 250000 bytes. You need such a big stack when you want
+  to compile files generated from ocamllex.
+
+  The binaries from the distribution are built with the Causeway (tm)
+  DOS Extender. Therefore they don't have the problem with the memory.
+  But as soon as generated executables are built only with Watcom
+  utilities, they will have!
+
+RECOMPILATION FROM THE SOURCES:
+
+The command-line tools can be recompiled from the Unix source
+distribution (ocaml-X.YZ.tar.gz), which also contains the files modified
+for Windows.
+
+In addition to Watcom C/C++ 10.0a, you will also need a healthy
+set of Unix / GNU utilities.
+
+The bootstrap compilers provided in the Unix distribution (boot/ocamlc
+and boot/ocamllex) must be replaced by those from the binary Dos
+distribution (ocaml\bin\ocamlc.exe and ocaml\bin\ocamllex.exe).
+
+
+RANDOM NOTES:
+
+* Building executables with -custom shows the Watcom tools that are
+started. Yes, I know that is ugly. But it is so, for now.
+Maybe later I will change that. It's just that not all utilities
+have a "quiet" option.
+
+* The wcl386 utility of the Watcom compiler is totally stupid. It knows about
+@-files, but it doesn't use them right, if there are no additional filenames
+on the commandline. So you have to be careful not to produce too large
+commandlines, if wcl386 is involved (that's with -custom mainly, every other
+command has short command lines or uses other utilities). Some time I will
+write my own compiler driver for Watcom, but until then you have to use
+the available things. Better put your C-objects into libraries, that should
+help trim down the command line length.
+
+* You allways have to give the full name of the module to the
+compiler ocamlc, even if the real filename is only 8 chars. That's because
+the ocamlc includes the modulename from the commandline into the .cm*
+files and checks this with later uses. (for an exception of this rule read
+the next point)
+
+* If you build a native code library (.LIB-file), you have to
+give 8.3 names instead of full module names to ocamlopt! That's due to
+a bug in both the Watcom librarian and the Microsoft librarian. Yes, both
+tools should be regarded as damaged ;-)
+
+This second problem is really annoying: because of the bug you can't give
+.ml-files to the ocamlopt to build libraries, but have to compile them
+first and link them then. But because of several other problems it is
+better to do so in every situation. DOS isn't the most convenient operating
+system!
+
+One more important point regarding this problem: because both librarians
+are really "talky" if you call them, I redirected wlib to NUL. But this means
+that you can't see the above problem, but you will only get a simple error.
+
+* When using the optimizing compiler without keeping the asm source, a probably
+available asm source will be deleted. This is different to the original
+O'Caml where the compiler uses a temporary assembler source. I changed this
+because of the librarian that chokes on duplicate modules in a library. Now
+you only have to be careful that the first 8 chars of a module are different,
+but that you should do always, because DOS only uses the first 8 chars.
+
+* The "dynlink" library is available under DOS386. "str" and "num" have
+still to be ported (I just didn't try, but it should be easy), "threads" and
+"unix" rely heavy on Unix, I don't think I will ever port them. "graph" may
+be easier, but I didn't look into it up to now. _I_ don't need it :-)
+
+* Most features and utilities of O'Caml work. Still missing though is the
+TRACE mode (-DDEBUG) and the THREADED_CODE - both are not tested and don't
+work, because I didn't create opnames.h and jumptbl.h. Should be easy to do,
+but there are more important things.
+
+CREDITS:
+
+The initial port of Caml Special Light (the ancestor of Objective Caml)
+to Windows NT was done by Kevin Gallo at Microsoft Research, who
+kindly contributed his changes to the Caml project.
+
+The port to DOS/386 was done by Georg Bauer (gb@ms3.maus.westfalen.de) and
+uses heavily the NT-port. Even this document was shamelessly copied from
+the NT distribution ;-)
+
