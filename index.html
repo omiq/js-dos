@@ -3,7 +3,25 @@
 
 <head>
   <meta charset="utf-8">
-  <title>js-dos</title>
+  <title>DOSBox DOS PC Emulator</title>
+  <meta name="description" content="DOSBox DOS PC Emulator right in your web browser!">
+  <!-- og image ./screen.png -->
+  <meta property="og:image" content="screen.png">
+  <meta property="og:title" content="DOSBox DOS PC Emulator">
+  <meta property="og:description" content="DOSBox DOS PC Emulator right in your web browser!">
+  <meta property="og:url" content="https://chips.retrogamecoders.com/dosbox/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DOSBox DOS PC Emulator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="DOSBox DOS PC Emulator">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="DOSBox DOS PC Emulator">
+  
   <script src="https://js-dos.com/6.22/current/js-dos.js"></script>
   <style>
     html, body, canvas, .dosbox-container {
@@ -23,7 +41,7 @@
 
     var disk;
 
-    Dos(document.getElementById("jsdos"), { 
+    var dos = Dos(document.getElementById("jsdos"), { 
       wdosboxUrl: "https://js-dos.com/6.22/current/wdosbox.js",
       
     }).ready(function (fs, main) {
