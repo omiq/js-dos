@@ -1,0 +1,4 @@
+src\PGDEMO.C(60): Warning! W131: No prototype found for function 'simple_chart'
+src\PGDEMO.C(61): Warning! W131: No prototype found for function 'press_key'
+src\PGDEMO.C(63): Warning! W131: No prototype found for function 'more_charts'
+src\PGDEMO.C(66): Warning! W131: No prototype found for function 'scatter_charts'

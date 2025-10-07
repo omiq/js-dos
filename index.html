@@ -42,11 +42,13 @@
     var disk;
 
     var dos = Dos(document.getElementById("jsdos"), { 
+      cycles: "auto",
+
       wdosboxUrl: "https://js-dos.com/6.22/current/wdosbox.js",
       
     }).ready(function (fs, main) {
       disk = fs;
-      fs.extract("MSDOS.zip").then(function () {
+      fs.extract("CPM.zip").then(function () {
         main(["-c", "c:\\"]).then(function (ci) {
           window.ci = ci;
         });

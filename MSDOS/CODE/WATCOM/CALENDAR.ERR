@@ -1,0 +1,5 @@
+src\CALENDAR.C(34): Warning! W131: No prototype found for function 'ClearScreen'
+src\CALENDAR.C(43): Warning! W131: No prototype found for function 'Calendar'
+src\CALENDAR.C(63): Warning! W131: No prototype found for function 'PosCursor'
+src\CALENDAR.C(85): Warning! W131: No prototype found for function 'Box'
+src\CALENDAR.C(131): Warning! W131: No prototype found for function 'Line'
